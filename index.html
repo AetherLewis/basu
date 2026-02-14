@@ -16,7 +16,16 @@
     <script>
         function playAudio() {
             var audio = document.getElementById("myAudio");
-            audio.play();
+            if (!audio) return;
+            try {
+                if (audio.paused) {
+                    audio.play();
+                } else {
+                    audio.pause();
+                }
+            } catch (e) {
+                // ignore play() DOMExceptions in restricted environments
+            }
         }
     </script>
 </head>
@@ -25,8 +34,26 @@
         <div id="error"><a href="http://www.google.cn/chrome/intl/zh-CN/landing_chrome.html?hl=zh-CN&brand=CHMI">Chrome</a> (<a href="http://firefox.com.cn/download/">Firefox</a>)</div>
         <audio height="100" width="100" id="myAudio">
             <source src="file/audio.mp3" type="audio/mp3" />
-            <embed height="100" width="100" src="file/audio.mp3" />
+            <embed height="100" width="100" src="file/audio.mp3?v=1" />
         </audio>
+        <script>
+            (function(){
+                var audio = document.getElementById('myAudio');
+                if (!audio) return;
+                try {
+                    var cb = Date.now();
+                    var newSrc = 'file/audio.mp3?v=' + cb;
+                    // update <source> children if present
+                    var sources = audio.getElementsByTagName('source');
+                    for (var i = 0; i < sources.length; i++) {
+                        sources[i].src = newSrc;
+                    }
+                    // set audio.src for broad compatibility and reload
+                    audio.src = newSrc;
+                    audio.load();
+                } catch (e) {}
+            })();
+        </script>
         <div id="wrap">
             <div id="text">
                 <div id="click-button" style="cursor: pointer; font-size: 24px; font-weight: bold; color: #ff69b4; text-align: center; padding: 20px; border: 2px solid #ff69b4; border-radius: 10px; margin-top: 200px;">
@@ -35,11 +62,11 @@
                 <div id="code">
                     <span class="say">Hey you ❤️,</span><br>
                     <span class="say">Thankyou for always being someone I can laugh with,learn from and look up to.</span><br>
-                    <span class="say">since today is a day for love and appreciation,I love you ❤️❤️❤️❤️❤️</span><br>
-                    <span class="say">...and Thankyou for always being there for me.Your love and support mean more to me than you know.</span><br>
-                    <span class="say">I admire all you do for your kindness,your advice,and all the little ways u show u care❤️</span><br>
-                    <span class="say">May GOD keep you ,sustain you and bless you with a long life </span><br>
-                    <span class="say">Hope u have a great day today ❤️...and HAPPY VALENTINES DAY 🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹🌹</span><br>
+                    <span class="say">since today is a day for love and appreciation,I hope you felt loved today❤️</span><br>
+                    <span class="say">...and Thankyou for being there for me.Your support means more to me than you know.</span><br>
+                    <span class="say">I admire all you do for your kindness,your advice and the good times❤️.trust that you'll always have a friend in me.</span><br>
+                    <span class="say">You make life way more fun </span><br>
+                    <span class="say">Hope u had a great day today ❤️...and HAPPY VALENTINES DAY 🌹🌹🌹🌹🌹🌹🌹</span><br>
                 </div>
             </div>
             <div id="clock-box">
