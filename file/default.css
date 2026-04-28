@@ -6,12 +6,9 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: #000; /* fallback color */
-  background-image: url('background.jpeg');
+  background: url("bg.jpg") no-repeat center center fixed;
   background-size: cover;
-  background-attachment: fixed;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-color: #000;
   color: black;
   font-size: 14px;
   font-family: sans-serif;
@@ -87,13 +84,13 @@ a {
   margin-right: 150px;
 }
 
-#message-box{
+#message-box {
   position: absolute;
-  margin-top:450px;
+  margin-top: 450px;
   font-size: 25px;
   font-family: monospace;
   color: black;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
   line-height: 1.6;
   white-space: pre-wrap;
   word-wrap: break-word;

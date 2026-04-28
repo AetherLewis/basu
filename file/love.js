@@ -493,34 +493,39 @@
             }
         },
         draw: function() {
-            var s = this, ctx = s.tree.ctx, figure = s.figure;
-
+            var ctx = this.tree.ctx;
             ctx.save();
-            ctx.fillStyle = s.color;
-            ctx.globalAlpha = s.alpha;
-            ctx.translate(s.point.x, s.point.y);
-            ctx.scale(s.scale, s.scale);
-            ctx.rotate(s.angle);
+            ctx.translate(this.point.x, this.point.y);
+            ctx.scale(this.scale, this.scale);
+            ctx.fillStyle = "red";
+
             ctx.beginPath();
             ctx.moveTo(0, 0);
-            for (var i = 0; i < figure.length; i++) {
-                var p = figure.get(i);
-                ctx.lineTo(p.x, -p.y);
-            }
-            ctx.closePath();
+            ctx.bezierCurveTo(0, -3, -5, -3, -5, 0);
+            ctx.bezierCurveTo(-5, 3, 0, 5, 0, 7);
+            ctx.bezierCurveTo(0, 5, 5, 3, 5, 0);
+            ctx.bezierCurveTo(5, -3, 0, -3, 0, 0);
             ctx.fill();
+
+            // balloon string
+            ctx.beginPath();
+            ctx.moveTo(0, 7);
+            ctx.lineTo(0, 15);
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+
             ctx.restore();
         },
         jump: function() {
             var s = this, height = s.tree.height;
 
-            if (s.point.x < -20 || s.point.y > height + 20) {
+            if (s.point.x < -20 || s.point.y < -20) {
                 s.tree.removeBloom(s);
             } else {
                 s.draw();
-                s.point = s.place.sub(s.point).div(s.speed).add(s.point);
+                s.point.y -= s.speed;
                 s.angle += 0.05;
-                s.speed -= 1;
+                s.speed -= 0.02;
             }
         }
     }

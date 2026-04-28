@@ -1,131 +1,221 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>HBD love</title>	    
-    <link type="text/css" rel="stylesheet" href="file/default.css">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>HBD love</title>
+    <link type="text/css" rel="stylesheet" href="file/default.css" />
     <script type="text/javascript" src="file/jquery.min.js"></script>
     <script type="text/javascript" src="file/jscex.min.js"></script>
     <script type="text/javascript" src="file/jscex-parser.js"></script>
     <script type="text/javascript" src="file/jscex-jit.js"></script>
     <script type="text/javascript" src="file/jscex-builderbase.min.js"></script>
     <script type="text/javascript" src="file/jscex-async.min.js"></script>
-    <script type="text/javascript" src="file/jscex-async-powerpack.min.js"></script>
-    <script type="text/javascript" src="file/function.js" charset="utf-8"></script>
+    <script
+      type="text/javascript"
+      src="file/jscex-async-powerpack.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="file/function.js"
+      charset="utf-8"
+    ></script>
     <script type="text/javascript" src="file/love.js" charset="utf-8"></script>
     <script>
-        function playAudio() {
-            var audio = document.getElementById("myAudio");
-            if (!audio) return;
-            try {
-                if (audio.paused) {
-                    audio.play();
-                } else {
-                    audio.pause();
-                }
-            } catch (e) {
-                // ignore play() DOMExceptions in restricted environments
-            }
+      function playAudio() {
+        var audio = document.getElementById("audio");
+        if (!audio) return;
+        try {
+          if (audio.paused) {
+            audio.play();
+          } else {
+            audio.pause();
+          }
+        } catch (e) {
+          // ignore play() DOMExceptions in restricted environments
         }
+      }
     </script>
-</head>
-<body>
+  </head>
+  <body>
     <div id="main">
-        <div id="error"><a href="http://www.google.cn/chrome/intl/zh-CN/landing_chrome.html?hl=zh-CN&brand=CHMI">Chrome</a> (<a href="http://firefox.com.cn/download/">Firefox</a>)</div>
-        <audio height="100" width="100" id="myAudio">
-            <source src="file/audio.mp3" type="audio/mp3" />
-            <embed height="100" width="100" src="file/audio.mp3?v=1" />
-        </audio>
-        <script>
-            (function(){
-                var audio = document.getElementById('myAudio');
-                if (!audio) return;
-                try {
-                    var cb = Date.now();
-                    var newSrc = 'file/audio.mp3?v=' + cb;
-                    // update <source> children if present
-                    var sources = audio.getElementsByTagName('source');
-                    for (var i = 0; i < sources.length; i++) {
-                        sources[i].src = newSrc;
-                    }
-                    // set audio.src for broad compatibility and reload
-                    audio.src = newSrc;
-                    audio.load();
-                } catch (e) {}
-            })();
-        </script>
-        <div id="wrap">
-            <div id="text">
-                <div id="click-button" style="cursor: pointer; font-size: 24px; font-weight: bold; color: #ff69b4; text-align: center; padding: 20px; border: 2px solid #ff69b4; border-radius: 10px; margin-top: 200px;">
-                    💌 Click Me 💌
-                </div>
-                <div id="code">
-                    <span class="say">Hey you ❤️,</span><br>
-                    <span class="say">Thankyou for always being someone I can laugh with,learn from and look up to.</span><br>
-                    <span class="say">since today is a day for love and appreciation,I hope you felt loved today❤️</span><br>
-                    <span class="say">...and Thankyou for being there for me.Your support means more to me than you know.</span><br>
-                    <span class="say">I admire all you do for your kindness,your advice and the good times❤️.trust that you'll always have a friend in me.</span><br>
-                    <span class="say">You make life way more fun </span><br>
-                    <span class="say">Hope u had a great day today ❤️...and HAPPY VALENTINES DAY 🌹🌹🌹🌹🌹🌹🌹</span><br>
-                </div>
-            </div>
-            <div id="clock-box">
-                <span id="clock">577 days 0 hours 0 minutes 0 seconds</span> <!-- Change to "6940 days..." if needed -->
-            </div>
-            <canvas id="canvas" width="1100" height="680"></canvas>
-            <div id="message-box"></div>
+      <div id="error">
+        <a
+          href="http://www.google.cn/chrome/intl/zh-CN/landing_chrome.html?hl=zh-CN&brand=CHMI"
+          >Chrome</a
+        >
+        (<a href="http://firefox.com.cn/download/">Firefox</a>)
+      </div>
+      <audio id="audio" loop controls>
+        <source src="file/from-eden.mp3" type="audio/mpeg" />
+        Your browser does not support audio.
+      </audio>
+      <script>
+        (function () {
+          var audio = document.getElementById("myAudio");
+          if (!audio) return;
+          try {
+            var cb = Date.now();
+            var newSrc = "file/audio.mp3?v=" + cb;
+            // update <source> children if present
+            var sources = audio.getElementsByTagName("source");
+            for (var i = 0; i < sources.length; i++) {
+              sources[i].src = newSrc;
+            }
+            // set audio.src for broad compatibility and reload
+            audio.src = newSrc;
+            audio.load();
+          } catch (e) {}
+        })();
+      </script>
+      <div id="wrap">
+        <div id="text">
+          <div
+            id="click-button"
+            style="
+              cursor: pointer;
+              font-size: 24px;
+              font-weight: bold;
+              color: #ca0b0b;
+              text-align: center;
+              padding: 20px;
+              border: 2px solid #ff716900;
+              border-radius: 10px;
+              margin-top: 200px;
+            "
+          >
+            Click Me
+          </div>
+          <div id="code">
+            <span class="say">Happy Birthday ❤️,</span><br />
+            <span class="say"
+              >You bring warmth, laughter, and a kind of calm strength wherever
+              you go ...and I’m really grateful to have you in my life..</span
+            ><br />
+            <span class="say"
+              >Thank you for being someone I can always count on, someone I can
+              laugh with, and someone who just *gets it* without needing too
+              many words. You make life lighter in ways you probably don’t even
+              realize.I hope this year brings you everything you’ve been quietly
+              hoping for...more joy, more growth, and all the little moments
+              that make life feel special. You deserve nothing less.</span
+            ><br />
+            <span class="say"
+              >.Enjoy your day, celebrate yourself fully, and don’t forget how
+              loved you are..</span
+            ><br />
+            <span class="say"
+              >I admire all you do for your kindness,your advice and the good
+              times❤️.trust that you'll always have a friend in me.</span
+            ><br />
+            <span class="say">You make life way more fun </span><br />
+            <span class="say"
+              >Hope u had a great day today ❤️...and Happy Birthday once again
+              🤍 </span
+            ><br />
+          </div>
         </div>
+        <div id="clock-box">
+          <span id="clock">577 days 0 hours 0 minutes 0 seconds</span>
+          <!-- Change to "6940 days..." if needed -->
+        </div>
+        <canvas id="canvas" width="1100" height="680"></canvas>
+        <div id="message-box"></div>
+      </div>
     </div>
 
     <script>
-    (function() {
-        var canvas = $('#canvas');
-		
+      (function () {
+        var canvas = $("#canvas");
+
         if (!canvas[0].getContext) {
-            $("#error").show();
-            return false;
+          $("#error").show();
+          return false;
         }
 
         var width = canvas.width();
-        var height = canvas.height();        
+        var height = canvas.height();
         canvas.attr("width", width);
         canvas.attr("height", height);
 
         var opts = {
-            seed: {
-                x: width / 2 - 20,
-                color: "rgb(190, 26, 37)",
-                scale: 2
-            },
-            branch: [
-                [535, 680, 570, 250, 500, 200, 30, 100, [
-                    [540, 500, 455, 417, 340, 400, 13, 100, [
-                        [450, 435, 434, 430, 394, 395, 2, 40]
-                    ]],
-                    [550, 445, 600, 356, 680, 345, 12, 100, [
-                        [578, 400, 648, 409, 661, 426, 3, 80]
-                    ]],
-                    [539, 281, 537, 248, 534, 217, 3, 40],
-                    [546, 397, 413, 247, 328, 244, 9, 80, [
-                        [427, 286, 383, 253, 371, 205, 2, 40],
-                        [498, 345, 435, 315, 395, 330, 4, 60]
-                    ]],
-                    [546, 357, 608, 252, 678, 221, 6, 100, [
-                        [590, 293, 646, 277, 648, 271, 2, 80]
-                    ]]
-                ]] 
+          seed: {
+            x: width / 2 - 20,
+            color: "rgb(190, 26, 37)",
+            scale: 2,
+          },
+          branch: [
+            [
+              535,
+              680,
+              570,
+              250,
+              500,
+              200,
+              30,
+              100,
+              [
+                [
+                  540,
+                  500,
+                  455,
+                  417,
+                  340,
+                  400,
+                  13,
+                  100,
+                  [[450, 435, 434, 430, 394, 395, 2, 40]],
+                ],
+                [
+                  550,
+                  445,
+                  600,
+                  356,
+                  680,
+                  345,
+                  12,
+                  100,
+                  [[578, 400, 648, 409, 661, 426, 3, 80]],
+                ],
+                [539, 281, 537, 248, 534, 217, 3, 40],
+                [
+                  546,
+                  397,
+                  413,
+                  247,
+                  328,
+                  244,
+                  9,
+                  80,
+                  [
+                    [427, 286, 383, 253, 371, 205, 2, 40],
+                    [498, 345, 435, 315, 395, 330, 4, 60],
+                  ],
+                ],
+                [
+                  546,
+                  357,
+                  608,
+                  252,
+                  678,
+                  221,
+                  6,
+                  100,
+                  [[590, 293, 646, 277, 648, 271, 2, 80]],
+                ],
+              ],
             ],
-            bloom: {
-                num: 700,
-                width: 1080,
-                height: 650,
-            },
-            footer: {
-                width: 1200,
-                height: 5,
-                speed: 10,
-            }
-        }
+          ],
+          bloom: {
+            num: 400,
+            width: 1080,
+            height: 650,
+          },
+          footer: {
+            width: 1200,
+            height: 5,
+            speed: 10,
+          },
+        };
 
         var tree = new Tree(canvas[0], width, height, opts);
         var seed = tree.seed;
@@ -133,99 +223,121 @@
         var hold = 1;
         var animationStarted = false;
 
-        var clickButton = $('#click-button');
-        clickButton.click(function() {
-            playAudio();
-            if (!animationStarted) {
-                animationStarted = true;
-                clickButton.hide();
-                hold = 0;
-                runAsync().start();
-            }
+        var clickButton = $("#click-button");
+        clickButton.click(function () {
+          playAudio();
+          if (!animationStarted) {
+            animationStarted = true;
+            clickButton.hide();
+            hold = 0;
+            runAsync().start();
+          }
         });
 
-        canvas.click(function(e) {
+        canvas
+          .click(function (e) {
             playAudio();
-            var offset = canvas.offset(), x, y;
+            var offset = canvas.offset(),
+              x,
+              y;
             x = e.pageX - offset.left;
             y = e.pageY - offset.top;
             if (seed.hover(x, y)) {
-                hold = 0; 
-                canvas.unbind("click");
-                canvas.unbind("mousemove");
-                canvas.removeClass('hand');
+              hold = 0;
+              canvas.unbind("click");
+              canvas.unbind("mousemove");
+              canvas.removeClass("hand");
             }
-        }).mousemove(function(e) {
-            var offset = canvas.offset(), x, y;
+          })
+          .mousemove(function (e) {
+            var offset = canvas.offset(),
+              x,
+              y;
             x = e.pageX - offset.left;
             y = e.pageY - offset.top;
-            canvas.toggleClass('hand', seed.hover(x, y));
-        });
+            canvas.toggleClass("hand", seed.hover(x, y));
+          });
 
-        var seedAnimate = eval(Jscex.compile("async", function () {
+        var seedAnimate = eval(
+          Jscex.compile("async", function () {
             seed.draw();
             while (hold) {
-                $await(Jscex.Async.sleep(10));
+              $await(Jscex.Async.sleep(10));
             }
             while (seed.canScale()) {
-                seed.scale(0.95);
-                $await(Jscex.Async.sleep(10));
+              seed.scale(0.95);
+              $await(Jscex.Async.sleep(10));
             }
             while (seed.canMove()) {
-                seed.move(0, 2);
-                foot.draw();
-                $await(Jscex.Async.sleep(10));
+              seed.move(0, 2);
+              foot.draw();
+              $await(Jscex.Async.sleep(10));
             }
-        }));
+          }),
+        );
 
-        var growAnimate = eval(Jscex.compile("async", function () {
+        var growAnimate = eval(
+          Jscex.compile("async", function () {
             do {
-                tree.grow();
-                $await(Jscex.Async.sleep(10));
+              tree.grow();
+              $await(Jscex.Async.sleep(10));
             } while (tree.canGrow());
-        }));
+          }),
+        );
 
-        var flowAnimate = eval(Jscex.compile("async", function () {
+        var flowAnimate = eval(
+          Jscex.compile("async", function () {
             do {
-                tree.flower(2);
-                $await(Jscex.Async.sleep(10));
+              tree.flower(2);
+              $await(Jscex.Async.sleep(10));
             } while (tree.canFlower());
-        }));
+          }),
+        );
 
-        var moveAnimate = eval(Jscex.compile("async", function () {
+        var moveAnimate = eval(
+          Jscex.compile("async", function () {
             tree.snapshot("p1", 240, 0, 610, 680);
             while (tree.move("p1", 500, 0)) {
-                foot.draw();
-                $await(Jscex.Async.sleep(10));
+              foot.draw();
+              $await(Jscex.Async.sleep(10));
             }
             foot.draw();
             tree.snapshot("p2", 500, 0, 610, 680);
 
-            canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
+            canvas
+              .parent()
+              .css("background", "url(" + tree.toDataURL("image/png") + ")");
             canvas.css("background", "#ffe");
             $await(Jscex.Async.sleep(300));
             canvas.css("background", "none");
-        }));
+          }),
+        );
 
-        var textAnimate = eval(Jscex.compile("async", function () {
+        var textAnimate = eval(
+          Jscex.compile("async", function () {
             $("#code").show().typewriter();
-        }));
+          }),
+        );
 
-        var messageAnimate = eval(Jscex.compile("async", function () {
+        var messageAnimate = eval(
+          Jscex.compile("async", function () {
             timeElapse(new Date(2026, 1, 13)); // February 13, 2026
             $("#message-box").show();
             $await(Jscex.Async.sleep(500));
-        }));
-	    
-        var runAsync = eval(Jscex.compile("async", function () {
+          }),
+        );
+
+        var runAsync = eval(
+          Jscex.compile("async", function () {
             $await(seedAnimate());
             $await(growAnimate());
             $await(flowAnimate());
             $await(moveAnimate());
             $await(textAnimate());
             $await(messageAnimate());
-        }));
-    })();
+          }),
+        );
+      })();
     </script>
-</body>
+  </body>
 </html>
